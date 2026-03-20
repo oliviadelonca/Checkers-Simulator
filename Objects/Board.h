@@ -1,1 +1,21 @@
+#pragma once
+
+#include <vector>
+#include "Piece.h"
+#include "Move.h"
+
+//A board is a class represented by an array, it is responsible for storing pieces and their positions (grid), updating the game (applyMove()), displaying the board (display()) and the possible moves for a player (getAllMoves())
+
+class Board {
+public:
+    std::vector<std::vector<Piece*>> grid;
+
+    Board();
+    ~Board();
+
+    void display() const;
+    void applyMove(const Move& move);
+    std::vector<Move> getAllMoves(bool white) const;
+    int evaluate() const; //Used by the AI to decide what move is best
+};
 

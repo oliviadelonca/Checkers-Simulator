@@ -10,5 +10,6 @@ protected:
 
 public:
     Player(bool isWhite);
+    virtual ~Player() {}
     virtual Move play(const Board& board) = 0;
 };

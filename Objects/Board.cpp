@@ -21,14 +21,12 @@ Board::~Board() {
             delete p;
 }
 
-//
-
-void Board::display() const {
+void Board::display() const { // Reads what is in each cell and converts it in a human-readible display
     for (auto& row : grid) {
         for (auto& cell : row) {
             if (!cell) std::cout << ". ";
             else if (cell->getColor() == Color::WHITE)
-                std::cout << (cell->isKing() ? "W " : "w ");
+                std::cout << (cell->isKing() ? "W " : "w "); // Normal pieces are represented by small cap and kings by large cap
             else
                 std::cout << (cell->isKing() ? "B " : "b ");
         }

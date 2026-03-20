@@ -35,11 +35,12 @@ void Board::display() const { // Reads what is in each cell and converts it in a
     std::cout << std::endl;
 }
 
-void Board::applyMove(const Move& move) {
-    Piece* piece = grid[move.sr][move.sc];
-    grid[move.sr][move.sc] = nullptr;
-    grid[move.er][move.ec] = piece;
+void Board::applyMove(const Move& move) { // Changes the game state
+    Piece* piece = grid[move.sr][move.sc]; // Get the piece
+    grid[move.sr][move.sc] = nullptr; // Remove it from its original position
+    grid[move.er][move.ec] = piece; // Put it in its new position
 
+    // Turn pieces into kings if they reach the opposite side
     if (piece->getColor() == Color::WHITE && move.er == 0)
         piece->promote();
 
@@ -47,7 +48,7 @@ void Board::applyMove(const Move& move) {
         piece->promote();
 }
 
-std::vector<Move> Board::getAllMoves(bool white) const {
+std::vector<Move> Board::getAllMoves(bool white) const { // Lists all the possible moves for a player
     std::vector<Move> moves;
 
     int dir = white ? -1 : 1;
@@ -58,16 +59,16 @@ std::vector<Move> Board::getAllMoves(bool white) const {
             if (!p) continue;
 
             if ((white && p->getColor() == Color::WHITE) ||
-                (!white && p->getColor() == Color::BLACK)) {
+                (!white && p->getColor() == Color::BLACK)) { // Find the pieces that belong to the player
 
                 int ni = i + dir;
 
-                if (ni >= 0 && ni < 8) {
-                    if (j - 1 >= 0 && !grid[ni][j - 1])
-                        moves.emplace_back(i, j, ni, j - 1);
+                if (ni >= 0 && ni < 8) { // Check if the row ahead of the piece exists
+                    if (j - 1 >= 0 && !grid[ni][j - 1]) // If so check if it can move diagonal left
+                        moves.emplace_back(i, j, ni, j - 1); // If so it is a possible move
 
-                    if (j + 1 < 8 && !grid[ni][j + 1])
-                        moves.emplace_back(i, j, ni, j + 1);
+                    if (j + 1 < 8 && !grid[ni][j + 1]) // If so check if it can move diagonal right
+                        moves.emplace_back(i, j, ni, j + 1); // If so it is a possible move
                 }
             }
         }
@@ -83,12 +84,12 @@ int Board::evaluate() const {
         for (auto& p : row) {
             if (!p) continue;
 
-            int val = p->isKing() ? 2 : 1;
+            int val = p->isKing() ? 2 : 1; // Each normal piece has a value of (1 if white, -1 if black) and each king a value of (2 if white, -2 if black)
 
             if (p->getColor() == Color::WHITE)
                 score += val;
             else
-                score -= val;
+                score -= val; // Compute the total score, such that AI will chose the move with the best score
         }
     }
 

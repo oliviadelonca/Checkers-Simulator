@@ -1,4 +1,4 @@
-#include "MachinePlayer.h"
+#include "Players/MachinePlayer.h"
 
 MachinePlayer::MachinePlayer(bool isWhite)
     : Player(isWhite) {}

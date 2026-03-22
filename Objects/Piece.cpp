@@ -1,4 +1,4 @@
-#include "Piece.h"
+#include "Objects/Piece.h"
 
 Piece::Piece(Color color) : color(color), king(false) {}
 

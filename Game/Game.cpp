@@ -11,6 +11,11 @@ void Game::run() {
         board.display();
         Player* current = whiteTurn ? p1 : p2;
         std::cout << (whiteTurn ? "White" : "Black") << " to play\n";
+        auto moves = board.getAllMoves(whiteTurn);
+        if (moves.empty()) {
+            std::cout << (whiteTurn ? "Black" : "White") << " wins!\n";
+            break;
+        }
         Move move = current->play(board);
         board.applyMove(move);
         whiteTurn = !whiteTurn;

@@ -13,6 +13,9 @@ public:
     Board();
     ~Board();
 
+    Board(const Board& other);
+    Board& operator=(const Board& other);
+
     void display() const;
     void applyMove(const Move& move);
     std::vector<Move> getAllMoves(bool white) const;

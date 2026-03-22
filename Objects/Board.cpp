@@ -70,6 +70,32 @@ std::vector<Move> Board::getAllMoves(bool white) const { // Lists all the possib
                     if (j + 1 < 8 && !grid[ni][j + 1]) // If so check if it can move diagonal right
                         moves.emplace_back(i, j, ni, j + 1); // If so it is a possible move
                 }
+
+                int ci = i + dir;
+                int cj_left = j - 1;
+                int cj_right = j + 1;
+
+                int jump_i = i + 2 * dir;
+                int jump_j_left = j - 2;
+                int jump_j_right = j + 2;
+
+                // left catch
+                if (jump_i >= 0 && jump_i < 8 && jump_j_left >= 0) {
+                    if (grid[ci][cj_left] && grid[ci][cj_left]->getColor() != p->getColor()
+                        && !grid[jump_i][jump_j_left]) {
+
+                        moves.emplace_back(i, j, jump_i, jump_j_left);
+                    }
+                }
+
+                // right catch
+                if (jump_i >= 0 && jump_i < 8 && jump_j_right < 8) {
+                    if (grid[ci][cj_right] && grid[ci][cj_right]->getColor() != p->getColor()
+                        && !grid[jump_i][jump_j_right]) {
+
+                        moves.emplace_back(i, j, jump_i, jump_j_right);
+                    }
+                }
             }
         }
     }

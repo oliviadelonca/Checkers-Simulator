@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Board.h"
-#include "Player.h"
+#include "Objects/Board.h"
+#include "Players/Player.h"
 
 class Game { 
 private: // A game needs a board and 2 players

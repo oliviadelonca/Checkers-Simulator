@@ -95,3 +95,40 @@ int Board::evaluate() const {
 
     return score;
 }
+
+Board::Board(const Board& other) {
+    grid = std::vector<std::vector<Piece*>>(8, std::vector<Piece*>(8, nullptr));
+
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) {
+            if (other.grid[i][j]) {
+                grid[i][j] = new Piece(*other.grid[i][j]); // copy piece
+            } else {
+                grid[i][j] = nullptr;
+            }
+        }
+    }
+}
+
+Board& Board::operator=(const Board& other) {
+    if (this == &other) return *this;
+
+    // delete existing
+    for (auto& row : grid)
+        for (auto& p : row)
+            delete p;
+
+    grid = std::vector<std::vector<Piece*>>(8, std::vector<Piece*>(8, nullptr));
+
+    for (int i = 0; i < 8; i++) {
+        for (int j = 0; j < 8; j++) {
+            if (other.grid[i][j]) {
+                grid[i][j] = new Piece(*other.grid[i][j]);
+            } else {
+                grid[i][j] = nullptr;
+            }
+        }
+    }
+
+    return *this;
+}

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Player.h"
+#include "Players/Player.h"
 
 class MachinePlayer : public Player {
 public:

@@ -26,6 +26,10 @@ Move MachinePlayer::play(const Board& board) {
         }
     }
 
+    std::cout << "AI plays: (" 
+    << bestMove.sr << "," << bestMove.sc << ") -> ("
+    << bestMove.er << "," << bestMove.ec << ")\n";
+    
     return bestMove;
 }
 

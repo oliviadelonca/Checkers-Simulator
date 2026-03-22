@@ -1,4 +1,5 @@
 #include "Players/MachinePlayer.h"
+#include <iostream>
 
 MachinePlayer::MachinePlayer(bool isWhite)
     : Player(isWhite) {}

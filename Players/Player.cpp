@@ -1,3 +1,3 @@
-#include "Player.h"
+#include "Players/Player.h"
 
 Player::Player(bool isWhite) : isWhite(isWhite) {}

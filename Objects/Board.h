@@ -9,16 +9,14 @@
 class Board {
 public:
     std::vector<std::vector<Piece*>> grid;
-
     Board();
     ~Board();
-
     Board(const Board& other);
     Board& operator=(const Board& other);
-
+    void applyMove(const Move& move, bool realMove = true);
     void display() const;
-    void applyMove(const Move& move);
     std::vector<Move> getAllMoves(bool white) const;
     int evaluate() const; //Used by the AI to decide what move is best
+    bool hasCapture(int r, int c) const;
 };
 

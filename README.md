@@ -84,7 +84,7 @@ Original display:<br>
 b . b . b . b .<br>
 . b . b . b . b<br>
 .&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;.  <br>
-. . . . . . . . . . <br>
+.&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;.  <br>
 w . w . w . w .<br>
 . w . w . w . w<br>
 w . w . w . w .<br>

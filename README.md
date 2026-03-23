@@ -79,7 +79,7 @@ Display:
 - `w / b` → normal pieces  
 - `W / B` → kings
 
-Original display:
+Original display:<br>
 . b . b . b . b<br>
 b . b . b . b .<br>
 . b . b . b . b<br>

@@ -83,8 +83,8 @@ Original display:<br>
 . b . b . b . b<br>
 b . b . b . b .<br>
 . b . b . b . b<br>
-. . . . . . . . . . . . . <br>
-. . . . . . . . . . . . . <br>
+. . . . . . . . . .  <br>
+. . . . . . . . . . <br>
 w . w . w . w .<br>
 . w . w . w . w<br>
 w . w . w . w .<br>

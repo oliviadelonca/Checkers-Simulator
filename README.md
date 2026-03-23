@@ -80,14 +80,14 @@ Display:
 - `W / B` → kings
 
 Original display:
-. b . b . b . b
-b . b . b . b .
-. b . b . b . b
-. . . . . . . .
-. . . . . . . .
-w . w . w . w .
-. w . w . w . w
-w . w . w . w .
+. b . b . b . b<br>
+b . b . b . b .<br>
+. b . b . b . b<br>
+. . . . . . . .<br>
+. . . . . . . .<br>
+w . w . w . w .<br>
+. w . w . w . w<br>
+w . w . w . w .<br>
 
 Lines are numbered from 0 (top line) to 7 (botton line).
 Rows are numbered from 0 (left row) to 7 (right row).

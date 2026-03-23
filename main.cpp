@@ -17,9 +17,6 @@ int main() {
     Game game(p1, p2); // Creation of the Checkers game
     game.run(); // Run the game
 
-    std::cout << "White = Human | Black = AI\n";
-    std::cout << "Game is starting...\n\n";
-
     delete p1; // Free memory
     delete p2; // Free memory
 

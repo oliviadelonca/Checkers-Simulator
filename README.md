@@ -19,37 +19,30 @@ This project is designed to explore game development and algorithmic thinking.
 ## Components Description
 
 ### **Game**
-- Handles the main game loop  
-- Alternates turns between players  
-- Detects win/loss conditions  
-- Enforces multi-capture rules  
+A game needs a board and 2 players. The turn indicator keeps track of whose turn it is. 
+The Game class runs the loop : display the board, ask the player to play; apply the move, switch turn, repeat.
 
 ### **Objects**
 
 #### Board
-- Represents the 8×8 grid  
-- Stores all pieces  
-- Generates legal moves  
-- Applies moves and captures  
+A board is a class represented by a 8x8 array, it is responsible for storing pieces and their positions (grid), updating the game with moves and captures (applyMove()), displaying the board (display()) and the possible moves for a player (getAllMoves()). 
 
 #### Piece
-- Stores color and king status  
+A piece is defined by its colour (black or white) and by its nature (normal piece or king), as it determines to whom the piece belongs and its abilities.
 
 #### Move
-- Represents a move
+A move on the board is represented by it’s start position (start row, start column) denoted by (sr, sc) and its ending position (end row, end column) denoted by (er, ec).
 
 ### **Players**
 
 #### Player
-- Base class for all players  
+Base class for all players. A player is defined by whether it plays black or white, and they know how to chose a move as they see a board.
 
 #### HumanPlayer
-- Reads input from terminal  
+A human player plays by entering the chosen move.
 
 #### MachinePlayer
-- Uses Minimax algorithm  
-- Simulates future moves  
-- Chooses optimal move  
+The MachinePlayer plays by considering all the possible moves right now. For each possible move, it creates a copy of the board (temp) and plays the move on it. The AI agent intervenes to test what will happen 3 moves ahead using the function minimax(). The move with the best score is performed. The Minimax function looks at what will happen after 1, 2, 3 turns, considering that when it’s the AI’s turn he will want the best score, whilst when it is the human’s turn he will want the worst score for the AI. 
 
 ---
 

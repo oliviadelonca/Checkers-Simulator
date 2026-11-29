@@ -1,5 +1,6 @@
 #include "Players/MachinePlayer.h"
 #include <iostream>
+#include <algorithm>
 
 MachinePlayer::MachinePlayer(bool isWhite)
     : Player(isWhite) {}
@@ -47,7 +48,7 @@ Move MachinePlayer::play(const Board& board) {
         Board temp = board;
         temp.applyMove(move, false);
 
-        int score = minimax(temp, 3, false);
+        int score = minimax(temp, 3, !isWhite);
 
         if (score > bestScore) {
             bestScore = score;
@@ -62,65 +63,42 @@ Move MachinePlayer::play(const Board& board) {
     return bestMove;
 }
 
-// The Minimax function looks at what will happen after 1, 2, 3 turns, 
-// considering that when it’s the AI’s turn he will want the best score, 
-// whilst when it is the human’s turn he will want the worst score for the AI. 
+// Evaluate from the AI's point of view
+int MachinePlayer::scoreForAI(const Board& board) const {
+    return isWhite ? board.evaluate() : -board.evaluate();
+}
 
-int MachinePlayer::minimax(Board board, int depth, bool maximizing) {
+// Minimax: whiteToMove says whose turn it is in the simulated position.
+// The AI maximizes its own score, the opponent minimizes it.
+int MachinePlayer::minimax(const Board& board, int depth, bool whiteToMove) {
     if (depth == 0)
-        return board.evaluate();
+        return scoreForAI(board);
 
-    // Get all possible moves for current player
-    auto moves = board.getAllMoves(maximizing);
+    auto moves = board.getAllMoves(whiteToMove);
 
-    // Enforme mandatory capture
-    bool hasCapture = false;
-    for (auto& m : moves) {
-        if (abs(m.er - m.sr) == 2) {
-            hasCapture = true;
-            break;
-        }
-    }
+    // Mandatory capture
+    std::vector<Move> captures;
+    for (auto& m : moves)
+        if (abs(m.er - m.sr) == 2)
+            captures.push_back(m);
+    if (!captures.empty())
+        moves = captures;
 
-    if (hasCapture) {
-        std::vector<Move> captureMoves;
-        for (auto& m : moves) {
-            if (abs(m.er - m.sr) == 2)
-                captureMoves.push_back(m);
-        }
-        moves = captureMoves;
-    }
+    bool aiToMove = (whiteToMove == isWhite);
 
-    // If no moves, game over situation
+    // No moves: the side to move loses (prefer faster wins / slower losses)
     if (moves.empty())
-        return board.evaluate();
+        return aiToMove ? -1000 - depth : 1000 + depth;
 
-    // AI turn (maximize score)
-    if (maximizing) {
-        int maxEval = -10000;
+    int best = aiToMove ? -10000 : 10000;
 
-        for (auto& m : moves) {
-            Board temp = board;
-            temp.applyMove(m, false); // simulation only
+    for (auto& m : moves) {
+        Board temp = board;
+        temp.applyMove(m, false);
 
-            int eval = minimax(temp, depth - 1, false);
-            maxEval = std::max(maxEval, eval);
-        }
-
-        return maxEval;
+        int eval = minimax(temp, depth - 1, !whiteToMove);
+        best = aiToMove ? std::max(best, eval) : std::min(best, eval);
     }
-    // Human turn (minimize score)
-    else {
-        int minEval = 10000;
 
-        for (auto& m : moves) {
-            Board temp = board;
-            temp.applyMove(m, false); // simulation only
-
-            int eval = minimax(temp, depth - 1, true);
-            minEval = std::min(minEval, eval);
-        }
-
-        return minEval;
-    }
+    return best;
 }

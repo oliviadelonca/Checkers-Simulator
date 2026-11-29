@@ -9,5 +9,6 @@ public:
     Move play(const Board& board) override;
 
 private:
-    int minimax(Board board, int depth, bool maximizing);
+    int minimax(const Board& board, int depth, bool whiteToMove);
+    int scoreForAI(const Board& board) const;
 };

@@ -1,10 +1,10 @@
 #include "Players/HumanPlayer.h"
 #include <iostream>
+#include <cstdlib>
+#include <limits> 
 
 HumanPlayer::HumanPlayer(bool isWhite)
     : Player(isWhite) {} // The class inherits from Player
-
-#include <limits>  // add this at the top
 
 Move HumanPlayer::play(const Board& board) {
     auto moves = board.getAllMoves(isWhite);
@@ -28,29 +28,40 @@ Move HumanPlayer::play(const Board& board) {
         std::cout << "You must choose a capturing move!\n";
     }
 
-    while (true) {
+        while (true) {
         int sr, sc, er, ec;
 
         std::cout << "Enter move (sr sc er ec): ";
-        std::cin >> sr >> sc >> er >> ec;
+        if (!(std::cin >> sr >> sc >> er >> ec)) {
+            if (std::cin.eof()) {   
+                std::cout << "\nInput closed, quitting.\n";
+                std::exit(0);
+            }
+            std::cin.clear();  
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+            std::cout << "Invalid input, enter 4 numbers like: 5 0 4 1\n";
+            continue;
+        }
 
-        Move chosen(sr, sc, er, ec);
-
+        bool found = false;
         for (auto& m : moves) {
-            if (m.sr == chosen.sr && m.sc == chosen.sc &&
-                m.er == chosen.er && m.ec == chosen.ec) {
-
-                // force capture if possible
-                if (hasCapture && abs(m.er - m.sr) != 2) {
-                    std::cout << "Capture is mandatory!\n";
-                    goto retry;
-                }
-
-                return chosen;
+            if (m.sr == sr && m.sc == sc && m.er == er && m.ec == ec) {
+                found = true;
+                break;
             }
         }
 
-    retry:
-        std::cout << "Invalid move, try again.\n";
+        if (!found) {
+            std::cout << "Invalid move, try again.\n";
+            continue;
+        }
+
+        if (hasCapture && abs(er - sr) != 2) {
+            std::cout << "Capture is mandatory!\n";
+            continue;
+        }
+
+        return Move(sr, sc, er, ec);
     }
 }
+
